@@ -29,7 +29,7 @@ async def setup():
     async with async_session() as db:
         # Create admin tenant
         tenant = Tenant(
-            id=uuid.uuid4(),
+            id=str(uuid.uuid4()),
             name="Admin Agency",
             slug="admin",
             plan="enterprise",
@@ -38,7 +38,7 @@ async def setup():
 
         # Create admin user
         admin = User(
-            id=uuid.uuid4(),
+            id=str(uuid.uuid4()),
             tenant_id=tenant.id,
             email="admin@prism.local",
             hashed_password=hash_password("changeme123"),

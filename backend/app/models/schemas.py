@@ -6,7 +6,7 @@ from sqlalchemy import (
     Column, String, Text, DateTime, Boolean, Integer, Float,
     ForeignKey, JSON, Enum as SAEnum
 )
-from sqlalchemy.dialects.postgresql import UUID
+from sqlalchemy import Uuid as UUID
 from sqlalchemy.orm import relationship
 
 from app.models.database import Base
@@ -16,7 +16,7 @@ class Tenant(Base):
     """Each client gets their own tenant for data isolation."""
     __tablename__ = "tenants"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
     name = Column(String(255), nullable=False)
     slug = Column(String(100), unique=True, nullable=False)
     logo_url = Column(String(500))
@@ -32,8 +32,8 @@ class Tenant(Base):
 class User(Base):
     __tablename__ = "users"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id = Column(UUID(as_uuid=True), ForeignKey("tenants.id"), nullable=False)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    tenant_id = Column(String(36), ForeignKey("tenants.id"), nullable=False)
     email = Column(String(255), unique=True, nullable=False)
     hashed_password = Column(String(255), nullable=False)
     full_name = Column(String(255))
@@ -48,8 +48,8 @@ class Competitor(Base):
     """A competitor being tracked for a specific tenant/client."""
     __tablename__ = "competitors"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id = Column(UUID(as_uuid=True), ForeignKey("tenants.id"), nullable=False)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    tenant_id = Column(String(36), ForeignKey("tenants.id"), nullable=False)
     name = Column(String(255), nullable=False)
     instagram_handle = Column(String(255))
     linkedin_url = Column(String(500))
@@ -66,8 +66,8 @@ class CompetitorSnapshot(Base):
     """Point-in-time snapshot of a competitor's social media metrics."""
     __tablename__ = "competitor_snapshots"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    competitor_id = Column(UUID(as_uuid=True), ForeignKey("competitors.id"), nullable=False)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    competitor_id = Column(String(36), ForeignKey("competitors.id"), nullable=False)
     platform = Column(String(50), nullable=False)  # instagram, linkedin
     captured_at = Column(DateTime, default=datetime.utcnow)
 
@@ -95,8 +95,8 @@ class ContentSuggestion(Base):
     """AI-generated content suggestions based on competitor gaps."""
     __tablename__ = "content_suggestions"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id = Column(UUID(as_uuid=True), ForeignKey("tenants.id"), nullable=False)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    tenant_id = Column(String(36), ForeignKey("tenants.id"), nullable=False)
     platform = Column(String(50), nullable=False)
     suggestion_type = Column(String(50))  # post_idea, trend_alert, gap_opportunity
     title = Column(String(500), nullable=False)
@@ -105,7 +105,7 @@ class ContentSuggestion(Base):
     priority = Column(String(20), default="medium")  # low, medium, high, urgent
     status = Column(String(20), default="new")  # new, accepted, scheduled, dismissed
     ai_reasoning = Column(Text)  # Why the AI suggested this
-    metadata = Column(JSON)
+    extra_data = Column("metadata", JSON)
     created_at = Column(DateTime, default=datetime.utcnow)
 
 
@@ -113,8 +113,8 @@ class Report(Base):
     """Generated competitor intelligence reports."""
     __tablename__ = "reports"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id = Column(UUID(as_uuid=True), ForeignKey("tenants.id"), nullable=False)
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    tenant_id = Column(String(36), ForeignKey("tenants.id"), nullable=False)
     title = Column(String(500), nullable=False)
     report_type = Column(String(50))  # weekly, monthly, ad_hoc
     status = Column(String(20), default="generating")  # generating, ready, delivered, failed
@@ -132,8 +132,8 @@ class AgentRun(Base):
     """Tracks every AI agent execution for observability."""
     __tablename__ = "agent_runs"
 
-    id = Column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    tenant_id = Column(UUID(as_uuid=True), ForeignKey("tenants.id"))
+    id = Column(String(36), primary_key=True, default=lambda: str(uuid.uuid4()))
+    tenant_id = Column(String(36), ForeignKey("tenants.id"))
     agent_type = Column(String(100), nullable=False)  # scraper, analyst, reporter, strategist
     status = Column(String(20), default="running")  # running, completed, failed
     input_data = Column(JSON)

@@ -131,7 +131,7 @@ class Orchestrator:
                 description=item.get("hook", ""),
                 priority=item.get("estimated_engagement", "medium"),
                 ai_reasoning=item.get("competitor_gap", ""),
-                metadata=item,
+                extra_data=item,
             )
             self.db.add(suggestion)
 

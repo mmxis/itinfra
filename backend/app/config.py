@@ -12,8 +12,8 @@ class Settings(BaseSettings):
     allowed_origins: str = "http://localhost:3000"
 
     # Database
-    database_url: str = "postgresql+asyncpg://prism:prism@db:5432/prism"
-    database_url_sync: str = "postgresql+psycopg2://prism:prism@db:5432/prism"
+    database_url: str = "sqlite+aiosqlite:////home/user/itinfra/prism.db"
+    database_url_sync: str = "sqlite:////home/user/itinfra/prism.db"
 
     # Redis
     redis_url: str = "redis://redis:6379/0"

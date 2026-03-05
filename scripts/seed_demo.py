@@ -23,7 +23,7 @@ async def seed():
     async with async_session() as db:
         # Create demo tenant
         tenant = Tenant(
-            id=uuid.uuid4(),
+            id=str(uuid.uuid4()),
             name="Acme Founder",
             slug="acme",
             plan="growth",
@@ -32,7 +32,7 @@ async def seed():
 
         # Create demo user
         user = User(
-            id=uuid.uuid4(),
+            id=str(uuid.uuid4()),
             tenant_id=tenant.id,
             email="founder@acme.com",
             hashed_password=hash_password("demo123"),
@@ -44,21 +44,21 @@ async def seed():
         # Add competitors
         competitors = [
             Competitor(
-                id=uuid.uuid4(),
+                id=str(uuid.uuid4()),
                 tenant_id=tenant.id,
                 name="Gary Vaynerchuk",
                 instagram_handle="garyvee",
                 linkedin_url="https://linkedin.com/in/garyvaynerchuk",
             ),
             Competitor(
-                id=uuid.uuid4(),
+                id=str(uuid.uuid4()),
                 tenant_id=tenant.id,
                 name="Alex Hormozi",
                 instagram_handle="hormozi",
                 linkedin_url="https://linkedin.com/in/alexhormozi",
             ),
             Competitor(
-                id=uuid.uuid4(),
+                id=str(uuid.uuid4()),
                 tenant_id=tenant.id,
                 name="Steven Bartlett",
                 instagram_handle="stevenbartlett",

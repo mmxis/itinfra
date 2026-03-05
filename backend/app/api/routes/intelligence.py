@@ -138,7 +138,7 @@ async def list_suggestions(
         SuggestionResponse(
             id=str(s.id), platform=s.platform, suggestion_type=s.suggestion_type,
             title=s.title, description=s.description, priority=s.priority,
-            status=s.status, ai_reasoning=s.ai_reasoning, metadata=s.metadata,
+            status=s.status, ai_reasoning=s.ai_reasoning, metadata=s.extra_data,
         )
         for s in suggestions
     ]
